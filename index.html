@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Paso 1: Metadatos SEO redactados manualmente -->
+  <meta name="description" content="Steam - Tu tienda de videojuegos favorita. Descubre miles de juegos, ofertas especiales y la mejor comunidad gamer del mundo." />
+  <meta name="keywords" content="steam, videojuegos, tienda, ofertas, gaming, PC games" />
+  <meta name="author" content="Práctica HTML5 Semántico - UNCP" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph básico -->
+  <meta property="og:title" content="Steam - Tienda de Videojuegos" />
+  <meta property="og:description" content="Descubre miles de juegos con las mejores ofertas." />
+  <meta property="og:type" content="website" />
+
+  <title>Steam - Tienda de Videojuegos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header" role="banner" aria-label="Encabezado principal de Steam">
+
+    <div class="header-inner">
+      <!-- Logo con data-* simulando carga XML -->
+      <a href="#" class="logo" aria-label="Steam - Ir al inicio"
+         data-category="branding"
+         data-xml-source="steam_brand.xml"
+         data-loaded="true">
+        <span class="logo-icon" aria-hidden="true">🎮</span>
+        <span class="logo-text">STEAM</span>
+      </a>
+
+      <!-- NAV principal - Flexbox interno -->
+      <nav class="main-nav" role="navigation" aria-label="Navegación principal">
+        <ul role="list">
+          <li><a href="#tienda" aria-current="page">TIENDA</a></li>
+          <li><a href="#comunidad">COMUNIDAD</a></li>
+          <li><a href="#acerca">ACERCA</a></li>
+          <li><a href="#soporte">SOPORTE</a></li>
+        </ul>
+      </nav>
+
+      <!-- Búsqueda -->
+      <form class="search-form" role="search" aria-label="Buscar juegos en Steam">
+        <label for="search-input" class="sr-only">Buscar juegos</label>
+        <input
+          id="search-input"
+          type="search"
+          name="q"
+          placeholder="Buscar en Steam..."
+          aria-label="Campo de búsqueda"
+          data-category="search"
+          autocomplete="off"
+        />
+        <button type="submit" aria-label="Ejecutar búsqueda">
+          <span aria-hidden="true">🔍</span>
+        </button>
+      </form>
+
+      <!-- Acciones usuario -->
+      <div class="user-actions" aria-label="Acciones de usuario">
+        <a href="#login" class="btn btn-ghost" aria-label="Iniciar sesión en Steam">Iniciar sesión</a>
+        <a href="#install" class="btn btn-primary" aria-label="Instalar Steam">Instalar Steam</a>
+      </div>
+    </div>
+
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main id="main-content" role="main" aria-label="Contenido principal">
+
+    <!-- SECCIÓN HERO -->
+    <section class="hero" id="tienda" aria-labelledby="hero-title"
+             data-category="featured"
+             data-xml-source="featured_games.xml">
+
+      <div class="hero-content">
+        <p class="hero-eyebrow" aria-label="Categoría destacada">OFERTA DESTACADA</p>
+        <h1 id="hero-title">Cyberpunk 2077</h1>
+        <p class="hero-desc">
+          Un RPG de acción y aventura de mundo abierto ambientado en la megalópolis
+          de Night City, donde el poder, el glamour y la modificación corporal son el pan de cada día.
+        </p>
+        <div class="hero-price" aria-label="Precio del juego">
+          <span class="price-badge" aria-label="Descuento del 70 por ciento">-70%</span>
+          <span class="price-original" aria-label="Precio original 59 dólares"><s>$59.99</s></span>
+          <span class="price-current" aria-label="Precio actual 17 dólares 99 centavos">$17.99</span>
+        </div>
+        <a href="#buy" class="btn btn-primary btn-large"
+           aria-label="Añadir Cyberpunk 2077 al carrito">
+          Añadir al carrito
+        </a>
+      </div>
+
+      <div class="hero-image" role="img" aria-label="Imagen promocional de Cyberpunk 2077">
+        <div class="hero-placeholder" aria-hidden="true">
+          <span>🌆</span>
+          <p>Cyberpunk 2077</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SECCIÓN CATEGORÍAS (Grid interno) -->
+    <section class="categories-section" aria-labelledby="categories-title">
+      <h2 id="categories-title">Explorar por Categoría</h2>
+      <div class="categories-grid" role="list" aria-label="Categorías de juegos">
+
+        <article class="category-card" role="listitem"
+                 data-category="action"
+                 data-xml-source="categories.xml">
+          <span class="category-icon" aria-hidden="true">⚔️</span>
+          <h3>Acción</h3>
+          <p>1,200+ juegos</p>
+        </article>
+
+        <article class="category-card" role="listitem"
+                 data-category="rpg"
+                 data-xml-source="categories.xml">
+          <span class="category-icon" aria-hidden="true">🧙</span>
+          <h3>RPG</h3>
+          <p>850+ juegos</p>
+        </article>
+
+        <article class="category-card" role="listitem"
+                 data-category="strategy"
+                 data-xml-source="categories.xml">
+          <span class="category-icon" aria-hidden="true">♟️</span>
+          <h3>Estrategia</h3>
+          <p>640+ juegos</p>
+        </article>
+
+        <article class="category-card" role="listitem"
+                 data-category="indie"
+                 data-xml-source="categories.xml">
+          <span class="category-icon" aria-hidden="true">🎨</span>
+          <h3>Indie</h3>
+          <p>3,400+ juegos</p>
+        </article>
+
+        <article class="category-card" role="listitem"
+                 data-category="sports"
+                 data-xml-source="categories.xml">
+          <span class="category-icon" aria-hidden="true">⚽</span>
+          <h3>Deportes</h3>
+          <p>320+ juegos</p>
+        </article>
+
+        <article class="category-card" role="listitem"
+                 data-category="simulation"
+                 data-xml-source="categories.xml">
+          <span class="category-icon" aria-hidden="true">🚀</span>
+          <h3>Simulación</h3>
+          <p>510+ juegos</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SECCIÓN JUEGOS POPULARES -->
+    <section class="games-section" id="comunidad" aria-labelledby="games-title">
+      <h2 id="games-title">Juegos Populares</h2>
+
+      <div class="games-grid" role="list" aria-label="Lista de juegos populares">
+
+        <!-- Card 1 -->
+        <article class="game-card" role="listitem"
+                 data-category="popular"
+                 data-game-id="730"
+                 data-xml-source="top_games.xml">
+          <div class="game-card-image" role="img" aria-label="Portada de Counter-Strike 2">
+            <span aria-hidden="true">🔫</span>
+          </div>
+          <div class="game-card-body">
+            <h3 class="game-title">Counter-Strike 2</h3>
+            <p class="game-genre">Acción / FPS</p>
+            <div class="game-tags" aria-label="Etiquetas del juego">
+              <span class="tag">Multijugador</span>
+              <span class="tag">Gratuito</span>
+            </div>
+            <div class="game-footer">
+              <span class="game-reviews" aria-label="Reseñas muy positivas">
+                <span aria-hidden="true">👍</span> Muy positivas
+              </span>
+              <span class="game-price free" aria-label="Juego gratuito">Gratis</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="game-card" role="listitem"
+                 data-category="popular"
+                 data-game-id="1245620"
+                 data-xml-source="top_games.xml">
+          <div class="game-card-image" role="img" aria-label="Portada de Elden Ring">
+            <span aria-hidden="true">🗡️</span>
+          </div>
+          <div class="game-card-body">
+            <h3 class="game-title">Elden Ring</h3>
+            <p class="game-genre">RPG / Acción</p>
+            <div class="game-tags" aria-label="Etiquetas del juego">
+              <span class="tag">Un jugador</span>
+              <span class="tag">Mundo abierto</span>
+            </div>
+            <div class="game-footer">
+              <span class="game-reviews" aria-label="Reseñas abrumadoramente positivas">
+                <span aria-hidden="true">👍</span> Muy positivas
+              </span>
+              <span class="game-price" aria-label="Precio 39 dólares 99 centavos">$39.99</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="game-card" role="listitem"
+                 data-category="popular"
+                 data-game-id="892970"
+                 data-xml-source="top_games.xml">
+          <div class="game-card-image" role="img" aria-label="Portada de Valheim">
+            <span aria-hidden="true">🪓</span>
+          </div>
+          <div class="game-card-body">
+            <h3 class="game-title">Valheim</h3>
+            <p class="game-genre">Supervivencia / Viking</p>
+            <div class="game-tags" aria-label="Etiquetas del juego">
+              <span class="tag">Co-op</span>
+              <span class="tag">Crafting</span>
+            </div>
+            <div class="game-footer">
+              <span class="game-reviews" aria-label="Reseñas muy positivas">
+                <span aria-hidden="true">👍</span> Muy positivas
+              </span>
+              <span class="game-price" aria-label="Precio 19 dólares 99 centavos">$19.99</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="game-card" role="listitem"
+                 data-category="popular"
+                 data-game-id="413150"
+                 data-xml-source="top_games.xml">
+          <div class="game-card-image" role="img" aria-label="Portada de Stardew Valley">
+            <span aria-hidden="true">🌾</span>
+          </div>
+          <div class="game-card-body">
+            <h3 class="game-title">Stardew Valley</h3>
+            <p class="game-genre">Indie / Simulación</p>
+            <div class="game-tags" aria-label="Etiquetas del juego">
+              <span class="tag">Relajante</span>
+              <span class="tag">Indie</span>
+            </div>
+            <div class="game-footer">
+              <span class="game-reviews" aria-label="Reseñas abrumadoramente positivas">
+                <span aria-hidden="true">👍</span> Abrumadoras
+              </span>
+              <span class="game-price" aria-label="Precio 13 dólares 99 centavos">$13.99</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SECCIÓN OFERTAS ESPECIALES -->
+    <section class="deals-section" aria-labelledby="deals-title">
+      <h2 id="deals-title">Ofertas Especiales</h2>
+
+      <div class="deals-container">
+
+        <article class="deal-card deal-featured" aria-labelledby="deal-1-title"
+                 data-category="deal"
+                 data-discount="85"
+                 data-xml-source="deals.xml">
+          <div class="deal-image" role="img" aria-label="Imagen de oferta The Witcher 3">
+            <span aria-hidden="true">🧙‍♂️</span>
+          </div>
+          <div class="deal-info">
+            <h3 id="deal-1-title">The Witcher 3: Wild Hunt</h3>
+            <div class="deal-price-group" aria-label="Información de precio">
+              <span class="price-badge" aria-label="Descuento del 85 por ciento">-85%</span>
+              <span class="price-original" aria-label="Precio original 39 dólares 99 centavos"><s>$39.99</s></span>
+              <span class="price-current" aria-label="Precio actual 5 dólares 99 centavos">$5.99</span>
+            </div>
+            <button class="btn btn-primary" aria-label="Añadir The Witcher 3 al carrito">
+              Añadir al carrito
+            </button>
+          </div>
+        </article>
+
+        <article class="deal-card" aria-labelledby="deal-2-title"
+                 data-category="deal"
+                 data-discount="60"
+                 data-xml-source="deals.xml">
+          <div class="deal-image" role="img" aria-label="Imagen de oferta Red Dead Redemption 2">
+            <span aria-hidden="true">🤠</span>
+          </div>
+          <div class="deal-info">
+            <h3 id="deal-2-title">Red Dead Redemption 2</h3>
+            <div class="deal-price-group" aria-label="Información de precio">
+              <span class="price-badge" aria-label="Descuento del 60 por ciento">-60%</span>
+              <span class="price-original" aria-label="Precio original 59 dólares 99 centavos"><s>$59.99</s></span>
+              <span class="price-current" aria-label="Precio actual 23 dólares 99 centavos">$23.99</span>
+            </div>
+            <button class="btn btn-primary" aria-label="Añadir Red Dead Redemption 2 al carrito">
+              Añadir al carrito
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" role="contentinfo" aria-label="Pie de página Steam">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <p class="logo-text" aria-label="Steam">🎮 STEAM</p>
+        <p class="footer-tagline">© 2024 Valve Corporation. Todos los derechos reservados.</p>
+        <p class="footer-tagline">Práctica HTML5 - UNCP Ingeniería de Sistemas</p>
+      </div>
+
+      <nav aria-label="Tienda Steam">
+        <h4>Tienda</h4>
+        <ul role="list">
+          <li><a href="#">Inicio</a></li>
+          <li><a href="#">Descubrimiento</a></li>
+          <li><a href="#">Lista de deseos</a></li>
+          <li><a href="#">Noticias</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Comunidad Steam">
+        <h4>Comunidad</h4>
+        <ul role="list">
+          <li><a href="#">Inicio</a></li>
+          <li><a href="#">Discusiones</a></li>
+          <li><a href="#">Workshop</a></li>
+          <li><a href="#">Market</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Información Steam">
+        <h4>Acerca de</h4>
+        <ul role="list">
+          <li><a href="#">Instalar Steam</a></li>
+          <li><a href="#">Steam Deck</a></li>
+          <li><a href="#">Desarrolladores</a></li>
+          <li><a href="#">Privacidad</a></li>
+        </ul>
+      </nav>
+
+    </div>
+
+    <div class="footer-bottom" role="note" aria-label="Aviso legal">
+      <p>
+        Este es un proyecto académico con fines educativos. Todos los nombres de juegos
+        y marcas son propiedad de sus respectivos dueños.
+      </p>
+    </div>
+
+  </footer>
+
+</body>
+</html>
